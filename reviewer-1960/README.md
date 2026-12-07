@@ -64,5 +64,5 @@ export OMNI_SOURCE="$bundle/omni" CHECKPOINT_DIR="$bundle/pi05-libero"
 ## Scope and caveats
 
 - Single-GPU smoke uses synthetic preprocessed observations and does not validate LIBERO observations or runtime normalization.
-- Default three-GPU placement (`actor: "0-1"`, `env,rollout: "2"`) and two actor ranks remain **untested** (pending verification).
-- The single- and two-GPU results are from the earlier integration run. The streamlined launchers have not been rerun on GPU. The config and CPU regression checks were run on the streamlined recipe; all results are author-side evidence, not GitHub CI or independent reviewer reproduction.
+- A [three-A800 smoke test](e2e/README.md#three-gpu-smoke-test) passed with the default placement (`actor: "0-1"`, `env,rollout: "2"`) and a reduced training workload.
+- The single- and two-GPU results are from earlier integration runs. The config check, CPU regression, and three-GPU smoke test used the streamlined recipe.

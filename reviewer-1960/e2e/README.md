@@ -38,11 +38,22 @@ bash e2e/run.sh rlinf-integration e2e-results                         # expects 
 
 ## Recorded result ([acceptance.json](acceptance.json))
 
-These measurements are from the earlier two-A800 integration run. The streamlined launch script has not been rerun on GPU. The precheck also needs both GPUs to render a LIBERO frame.
+These measurements are from the earlier two-A800 integration run. The precheck also needs both GPUs to render a LIBERO frame.
 
 | Server version | Retained reward group | Actor grad norm | Changed beyond decay | Fixed-probe max abs delta |
 |---|---|---:|---:|---:|
 | `0` → `1` | `[0, 1, 1, 1]` | 4.5462 | 15,576 | 0.004322 |
 | `1` → `2` | `[1, 0, 0, 1]` | 9.1095 | 15,142 | 0.005247 |
 
-Omni loaded 208 tensors per sync, follow-up rollouts echoed the new versions, and same-version repeats agreed exactly. Scope limits: no serving-side tensor readback; two-GPU override only (default 3-GPU placement and two actor ranks remain untested).
+Omni loaded 208 tensors per sync, follow-up rollouts echoed the new versions, and same-version repeats agreed exactly. The two-GPU run read back the policy version.
+
+## Three-GPU smoke test
+
+On December 8, 2026, three A800-SXM4-80GB GPUs ran the streamlined recipe at the default placement. GPUs 0–1 hosted one actor rank each. GPU 2 hosted LIBERO and Omni. The smoke workload used 24 training environments, groups of four, a 100-step rollout horizon, a microbatch of four, a global batch of 480, and three rounds. The launcher placed Omni and the EGL precheck on GPU 2 and used the recipe's placement directly. All three rounds recorded nonzero gradients on both actor ranks.
+
+| Policy version | Actor gradient norm | Sampled parameter values changed beyond weight decay | Fixed-input maximum action delta |
+|---|---:|---:|---:|
+| `0` → `1` | 2.64904 | 15,591 | 0.101621 |
+| `1` → `2` | 3.01972 | 15,209 | 0.100672 |
+
+Omni loaded 208 tensors per sync, and LIBERO rollouts reported policy versions `0`, `1`, and `2` at rollout step IDs `1`, `21`, and `41`. The workload validates the placement and the update-to-rollout path at smoke scale.

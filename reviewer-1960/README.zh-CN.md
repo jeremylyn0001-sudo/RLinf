@@ -63,5 +63,5 @@ export OMNI_SOURCE="$bundle/omni" CHECKPOINT_DIR="$bundle/pi05-libero"
 ## 验证边界
 
 - 单卡检查不验证 LIBERO 观测处理或运行时归一化。
-- 默认三卡卡位（`actor: "0-1"`、`env,rollout: "2"`）已经解析，但尚未实测两个 actor rank 的三卡训练。
-- 单卡和双卡 GPU 结果来自此前的集成实验，精简后的启动脚本尚未在 GPU 上重跑。在精简配方上做过配置解析和 CPU 回归。这些均为作者侧记录，不是 GitHub CI 或独立复现结果。
+- [三张 A800 的短程验收](e2e/README.zh-CN.md#三卡短程验收)使用默认卡位（`actor: "0-1"`、`env,rollout: "2"`）和缩小后的训练规模，已通过。
+- 单卡和双卡结果来自此前的集成实验。配置检查、CPU 回归和三卡短程验收使用精简后的配方。
