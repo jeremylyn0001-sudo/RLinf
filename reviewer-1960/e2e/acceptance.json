@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "checked_transitions": [
+    {
+      "passed": true,
+      "server_readback_and_actual_rollout_versions": [
+        "0",
+        "1"
+      ],
+      "rollout_step_ids": [
+        1,
+        21
+      ],
+      "weight_upload_tensor_counts": [
+        208,
+        208
+      ],
+      "real_reward_groups": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "groups_kept": [
+        false,
+        false,
+        true
+      ],
+      "actor_update": {
+        "grad_norm": 4.546159744262695,
+        "tested_parameter_values": 47104,
+        "changed_beyond_weight_decay_with_gradient": 15576,
+        "max_sampled_parameter_abs_delta": 0.00000762939453125
+      },
+      "same_version_fixed_probe_max_abs": 0,
+      "before_after_fixed_probe_max_abs": 0.004322052001953125,
+      "server_tensor_readback": false
+    },
+    {
+      "passed": true,
+      "server_readback_and_actual_rollout_versions": [
+        "1",
+        "2"
+      ],
+      "rollout_step_ids": [
+        21,
+        41
+      ],
+      "weight_upload_tensor_counts": [
+        208,
+        208
+      ],
+      "real_reward_groups": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "groups_kept": [
+        true,
+        false,
+        false
+      ],
+      "actor_update": {
+        "grad_norm": 9.109471321105957,
+        "tested_parameter_values": 47104,
+        "changed_beyond_weight_decay_with_gradient": 15142,
+        "max_sampled_parameter_abs_delta": 0.00000762939453125
+      },
+      "same_version_fixed_probe_max_abs": 0,
+      "before_after_fixed_probe_max_abs": 0.005246996879577637,
+      "server_tensor_readback": false
+    }
+  ],
+  "observed_reward_groups": [
+    {
+      "time_ns": 25651361350216864,
+      "groups": [
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "kept": [
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "time_ns": 25651437632742416,
+      "groups": [
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "kept": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "time_ns": 25651508437824908,
+      "groups": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "kept": [
+        false,
+        false,
+        true
+      ]
+    }
+  ]
+}

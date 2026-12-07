@@ -1,0 +1,4 @@
+# Preserve LF for the checksummed patches and Linux scripts.
+* text eol=lf
+# Unified diffs use a leading space on context lines, including blank lines.
+*.patch whitespace=-blank-at-eol,-blank-at-eof

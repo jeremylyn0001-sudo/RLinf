@@ -1,0 +1,27 @@
+{
+  "source": "Author-run functional smoke; 2026-12-07, one NVIDIA A800-SXM4-80GB",
+  "input_scope": "Synthetic preprocessed observations; real pinned checkpoint; no parameter update",
+  "http": {
+    "server_version": "0",
+    "bad_version_status": 409,
+    "single_batch_action_max_abs": 0.0007401704788208008,
+    "reordered_action_max_abs": 0,
+    "native_vs_omni_ode_action_max_abs": 0.0012074708938598633,
+    "reordered_sde_chain_max_abs": 0,
+    "reordered_sde_logprob_max_abs": 0
+  },
+  "actor_replay": {
+    "scope": "Omni HTTP behavior vs RLinf actor replay; synthetic preprocessed observations, FP32, before update",
+    "shape": [
+      2,
+      5,
+      7
+    ],
+    "mean_abs": 0.0002094856317853555,
+    "max_abs": 0.001600027084350586,
+    "joint_abs_per_sample": [
+      0.0027138888835906982,
+      0.003219515085220337
+    ]
+  }
+}

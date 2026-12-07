@@ -1,0 +1,4 @@
+# Keep the archived reproduction scripts identical to the author-run inputs.
+extend = "../pyproject.toml"
+extend-exclude = ["*.py"]
+force-exclude = true
